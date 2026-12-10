@@ -1,0 +1,274 @@
+{
+  "info": {
+    "_postman_id": "b8a91234-5678-4321-90ab-cdef12345678",
+    "name": "Online Banking Management System REST APIs",
+    "description": "Postman API Collection for OOASE Online Banking Management System Academic Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Customer Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"customer@bank.com\",\n  \"phone\": \"9876501234\",\n  \"password\": \"Password@123\",\n  \"address\": \"42 Wall Street, Financial District\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "register"] }
+      }
+    },
+    {
+      "name": "2. Customer Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@bank.com\",\n  \"password\": \"Password@123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "3. Invalid Login Test",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@bank.com\",\n  \"password\": \"WrongPassword\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "4. View Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/customers/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "customers", "profile"] }
+      }
+    },
+    {
+      "name": "5. View Accounts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/accounts", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "accounts"] }
+      }
+    },
+    {
+      "name": "6. Check Balance",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/accounts/100024567890/balance", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "accounts", "100024567890", "balance"] }
+      }
+    },
+    {
+      "name": "7. Money Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderAccountNumber\": \"100024567890\",\n  \"receiverAccountNumber\": \"100089012345\",\n  \"amount\": 5000,\n  \"remarks\": \"Test Transfer\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/transactions/transfer", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions", "transfer"] }
+      }
+    },
+    {
+      "name": "8. Insufficient Balance Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderAccountNumber\": \"100024567890\",\n  \"receiverAccountNumber\": \"100089012345\",\n  \"amount\": 99999999,\n  \"remarks\": \"Excessive Transfer\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/transactions/transfer", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions", "transfer"] }
+      }
+    },
+    {
+      "name": "9. Deposit Money",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNumber\": \"100024567890\",\n  \"amount\": 10000,\n  \"remarks\": \"Salary Deposit\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/transactions/deposit", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions", "deposit"] }
+      }
+    },
+    {
+      "name": "10. Withdraw Money",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNumber\": \"100024567890\",\n  \"amount\": 2000,\n  \"remarks\": \"ATM Cash Withdrawal\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/transactions/withdraw", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions", "withdraw"] }
+      }
+    },
+    {
+      "name": "11. Add Beneficiary",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sarah Smith\",\n  \"accountNumber\": \"100089012345\",\n  \"bankName\": \"Mahee Bank\",\n  \"ifscCode\": \"MAHE000100\",\n  \"nickname\": \"Sarah\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/beneficiaries", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "beneficiaries"] }
+      }
+    },
+    {
+      "name": "12. Update Beneficiary",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nickname\": \"Sister Sarah\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/beneficiaries/ben201", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "beneficiaries", "ben201"] }
+      }
+    },
+    {
+      "name": "13. Delete Beneficiary",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/beneficiaries/ben201", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "beneficiaries", "ben201"] }
+      }
+    },
+    {
+      "name": "14. View Transactions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/transactions", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions"] }
+      }
+    },
+    {
+      "name": "15. View Transaction Details",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/transactions/TXN891230491", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions", "TXN891230491"] }
+      }
+    },
+    {
+      "name": "16. View Notifications",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/notifications", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "notifications"] }
+      }
+    },
+    {
+      "name": "17. Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"phone\": \"9876599999\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/customers/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "customers", "profile"] }
+      }
+    },
+    {
+      "name": "18. Change Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"Password@123\",\n  \"newPassword\": \"NewPassword@123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/customers/change-password", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "customers", "change-password"] }
+      }
+    },
+    {
+      "name": "19. Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@bank.com\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "20. Admin View Customers",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/admin/customers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "admin", "customers"] }
+      }
+    },
+    {
+      "name": "21. Admin Block Customer",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/admin/customers/cust501/block", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "admin", "customers", "cust501", "block"] }
+      }
+    },
+    {
+      "name": "22. Admin Unblock Customer",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/admin/customers/cust501/unblock", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "admin", "customers", "cust501", "unblock"] }
+      }
+    },
+    {
+      "name": "23. Admin View Transactions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/admin/transactions", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "admin", "transactions"] }
+      }
+    },
+    {
+      "name": "24. Admin Generate Report",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+        "url": { "raw": "http://localhost:5000/api/admin/reports", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "admin", "reports"] }
+      }
+    }
+  ]
+}
